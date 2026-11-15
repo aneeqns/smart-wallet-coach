@@ -77,11 +77,11 @@ export interface SmartSaveState {
   streak: number;
   startedAt: string;
   theme: "light" | "dark";
-  loggedOut?: boolean;
+  loggedOut?: boolean | undefined;
   /** Local profile id this state belongs to. */
-  id?: string;
-  email?: string;
-  avatar?: string;
+  id?: string | undefined;
+  email?: string | undefined;
+  avatar?: string | undefined;
 }
 
 /**
@@ -91,8 +91,8 @@ export interface SmartSaveState {
 export interface SavedAccount {
   id: string;
   name: string;
-  cloud?: boolean;
-  email?: string;
-  avatar?: string;
-  lastUsedAt?: string;
+  cloud?: boolean | undefined;
+  email?: string | undefined;
+  avatar?: string | undefined;
+  lastUsedAt?: string | undefined;
 }
