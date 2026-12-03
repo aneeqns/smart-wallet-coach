@@ -100,7 +100,7 @@ export function SmartSaveProvider({ children }: { children: ReactNode }) {
   const saveCloud = useCallback((id: string, snapshot: SmartSaveState) => {
     setSyncStatus('Saving…');
     const run = writeQueue.current.catch(() => {}).then(async () => {
-      const { error } = await supabase.from('smartsave_states').upsert({ user_id: id, state: snapshot as unknown as Json, updated_at: new Date().toISOString() });
+      const { error } = await supabase.from('smartsave_states').upsert({ user_id: id, state: snapshot as unknown as NonNullable<Json>, updated_at: new Date().toISOString() });
       if (error) throw error;
       const { error: profileError } = await supabase.from('profiles').update({ display_name: snapshot.name, avatar: snapshot.avatar ?? '', preferences: { theme: snapshot.theme, learnInterests: snapshot.learnInterests } }).eq('id', id);
       if (profileError) throw profileError;
@@ -110,7 +110,7 @@ export function SmartSaveProvider({ children }: { children: ReactNode }) {
       const remote = Array.isArray(directory?.accounts) ? directory.accounts as unknown as SavedAccount[] : [];
       const own = { id, name: snapshot.name, email: snapshot.email ?? '', avatar: snapshot.avatar ?? '', cloud: true, lastUsedAt: new Date().toISOString() };
       const metadata = cloudDirectory(remember(mergeDirectory(readAccounts(), remote), own));
-      const { error: directoryError } = await supabase.from('smartsave_account_directories').upsert({ user_id: id, accounts: metadata as unknown as Json, updated_at: new Date().toISOString() });
+      const { error: directoryError } = await supabase.from('smartsave_account_directories').upsert({ user_id: id, accounts: metadata as unknown as NonNullable<Json>, updated_at: new Date().toISOString() });
       if (directoryError) throw directoryError;
       lastSaved.current = JSON.stringify(snapshot);
       setSyncStatus('Saved to Cloud');
