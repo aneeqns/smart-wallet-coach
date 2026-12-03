@@ -19,35 +19,37 @@ export type Database = {
           avatar: string
           display_name: string
           id: string
-          preferences: Json
+          preferences: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           avatar?: string
           display_name?: string
           id: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
         }
         Update: {
           avatar?: string
           display_name?: string
           id?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
         }
         Relationships: []
       }
       smartsave_account_directories: {
         Row: {
-          accounts: Json
+          accounts: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          accounts?: Json
+          accounts?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          accounts?: Json
+          accounts?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -63,17 +65,18 @@ export type Database = {
       }
       smartsave_states: {
         Row: {
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          state: Json
+          state: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
