@@ -14,3 +14,5 @@
 - Sync an owner-scoped display-only account directory after authenticated login; keep browser removal tombstones local so forgetting an entry never deletes a Cloud account.
 - Keep educational finance boundaries in a shared browser-safe module used by both coaches; deterministic topic handling before general advice prevents conflicting answers, while the AI system prompt also constrains ordinary coaching.
 - Store virtual giving as ordinary simulation expenses through the shared validated giving helper; existing account persistence keeps records scoped to the selected profile without a second ledger or payment system.
+- Keep educational zakah-estimate arithmetic in a tested browser-safe module; explicit USD inputs and user-supplied nisab/hawl assumptions prevent simulation balances from implying real obligations.
+- Keep personal estimate inputs in page component state only, reset on profile change, and never send them to Cloud, coaching, or virtual giving; this separates sensitive estimates from saved simulation progress.

@@ -8,13 +8,14 @@ import { useSmartSave } from "@/lib/smartsave/store";
 import { computeStats, money } from "@/lib/smartsave/selectors";
 import { givingExpense, GIVING_LABELS, type GivingKind } from "@/lib/smartsave/giving";
 import { PageHeader } from "@/components/smartsave/ui-bits";
+import { ZakahEstimate } from "@/components/smartsave/ZakahEstimate";
 
 export const Route = createFileRoute("/shariah")({
   head: () => ({ meta: [
     { title: "Shariah & Giving — Zakah and Sadaqah | SmartSave" },
-    { name: "description", content: "Learn Islamic money principles, zakah eligibility and recipients, and practise giving with virtual money." },
+    { name: "description", content: "Review an educational zakah estimate with explicit assumptions, learn eligibility and recipients, and practise virtual giving." },
     { property: "og:title", content: "Shariah & Giving — SmartSave" },
-    { property: "og:description", content: "Educational guidance on zakah, sadaqah, lawful spending and fair dealings; virtual giving only." },
+    { property: "og:description", content: "A reviewable educational zakah estimate, scholar referrals and virtual giving practice; not a personal ruling." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -44,6 +45,8 @@ function ShariahPage() {
     <p className="border-l-4 border-primary bg-secondary/50 p-4 text-sm leading-relaxed">
       This guide covers core Islamic money principles, not every Shariah ruling or scholarly certification. Schools of thought differ on some details. Consult a qualified scholar for your circumstances. All giving below is virtual — no money is donated and no real obligation is fulfilled.
     </p>
+
+    <ZakahEstimate key={state.id ?? "current-profile"} />
 
     <section aria-labelledby="principles-title" className="space-y-4">
       <h2 id="principles-title" className="font-display text-xl font-bold">Islamic money principles</h2>

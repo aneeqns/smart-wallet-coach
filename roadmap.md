@@ -11,3 +11,7 @@
 - [x] Add an accessible Islamic money guide including zakah eligibility, recipients and virtual giving records.
 - [x] Verify device giving records persist and shared coaching safeguards recognize zakah terminology.
 - [x] Verify authenticated Savings Coach and cross-device giving persistence — coach answered with account-specific guidance; a $25 virtual zakah record reloaded in a fresh signed-in browser.
+
+# Educational zakah estimate
+- [x] Add a guided monetary-wealth flow with explicit assumptions, per-input review and scholar referrals.
+- [ ] Verify estimate rules and the complete flow in the browser, including uncertainty and input editing.
