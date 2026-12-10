@@ -14,4 +14,4 @@
 
 # Educational zakah estimate
 - [x] Add a guided monetary-wealth flow with explicit assumptions, per-input review and scholar referrals.
-- [ ] Verify estimate rules and the complete flow in the browser, including uncertainty and input editing.
+- [x] Verify estimate rules and the complete flow in the browser, including uncertainty and input editing — all 26 tests and TypeScript checks pass; browser checks confirm reviewed estimates, recalculation after editing, scholar referrals, page-only inputs and mobile layout.
